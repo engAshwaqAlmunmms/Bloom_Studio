@@ -1,0 +1,25 @@
+# System
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# Logs, local settings and secrets
+*.log
+.env
+.env.*
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate

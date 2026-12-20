@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bloom Studio</title>
+<meta name="claude:search" content="Bloom Studio is a relaxing flower arranging game for iPhone. Drag roses, peonies, tulips, orchids and greenery into a bouquet, rotate, resize and layer each stem, choose wrapping paper, satin ribbon, backdrop and a greeting card, then photograph the result and keep it in a gallery. Cream, burgundy and sage look, like a boutique florist. Also: bouquet maker, floral design game, virtual florist.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ebdd">
+<meta name="description" content="A relaxing, premium flower arranging game for iPhone.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bloom Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<main id="home" class="screen">
+  <div id="hero" aria-hidden="true"></div>
+  <header>
+    <h1>Bloom Studio</h1>
+    <button id="sound" class="icon" aria-label="Sound" aria-pressed="true"></button>
+  </header>
+  <div class="foot">
+    <div class="pick">
+      <button id="prev" class="icon" aria-label="Previous arrangement"></button>
+      <button id="remix"><strong id="heroName">Vivienne</strong><span>Rearrange this one</span></button>
+      <button id="next" class="icon" aria-label="Next arrangement"></button>
+    </div>
+    <div class="row">
+      <button id="new" class="solid">New bouquet</button>
+      <button id="toGallery" class="soft">Gallery</button>
+    </div>
+    <button id="resume" class="text" hidden>Continue where you left off</button>
+  </div>
+</main>
+
+<main id="studio" class="screen" hidden>
+  <header class="bar">
+    <button id="back" class="icon" aria-label="Home"></button>
+    <span class="group">
+      <button id="undo" class="icon" aria-label="Undo"></button>
+      <button id="redo" class="icon" aria-label="Redo"></button>
+      <button id="reset" class="icon" aria-label="Start over"></button>
+    </span>
+    <button id="finish" class="solid small">Finish</button>
+  </header>
+  <div id="stage" tabindex="0" role="application" aria-label="Bouquet canvas. Select a flower, then use arrow keys to move, square brackets to turn, plus and minus to resize, Delete to remove.">
+    <canvas id="bg"></canvas><canvas id="cast"></canvas><canvas id="fg"></canvas>
+    <p id="hint">Drag a flower up here,<br>or tap one to place it</p>
+    <div id="ring" hidden><button id="grip" aria-label="Drag to turn and resize"></button></div>
+    <div id="tools" hidden role="toolbar" aria-label="Selected flower"></div>
+  </div>
+  <section id="tray">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="cards"></div>
+    <div id="opts"></div>
+  </section>
+</main>
+
+<main id="photo" class="screen" hidden>
+  <header class="bar">
+    <button id="photoBack" class="icon" aria-label="Back"></button>
+    <button id="edit" class="text">Keep arranging</button>
+  </header>
+  <figure><div id="print"></div></figure>
+  <div class="foot">
+    <input id="title" maxlength="28" autocomplete="off" aria-label="Bouquet name" placeholder="Name your bouquet">
+    <p id="recipe"></p>
+    <div class="row">
+      <button id="save" class="solid">Save to gallery</button>
+      <button id="export" class="soft">Save image</button>
+    </div>
+  </div>
+  <canvas id="petals" aria-hidden="true"></canvas>
+</main>
+
+<main id="gallery" class="screen" hidden>
+  <header class="bar"><button id="galleryBack" class="icon" aria-label="Home"></button></header>
+  <h2>Your gallery</h2>
+  <div id="grid"></div>
+</main>
+
+<dialog id="cardDialog" aria-labelledby="cardTitle">
+  <form method="dialog">
+    <h2 id="cardTitle">Your card</h2>
+    <canvas id="cardPreview"></canvas>
+    <label for="cTo">To</label><input id="cTo" maxlength="24" autocomplete="off" dir="auto">
+    <label for="cMsg">Message</label><textarea id="cMsg" rows="3" maxlength="110" dir="auto"></textarea>
+    <label for="cFrom">From</label><input id="cFrom" maxlength="24" autocomplete="off" dir="auto">
+    <button class="solid" value="ok">Tuck it into the bouquet</button>
+  </form>
+</dialog>
+<dialog id="book" aria-labelledby="bookTitle"><div class="row"><h2 id="bookTitle">All the flowers</h2><button id="bookClose" class="text">Close</button></div><div id="bookGrid"></div></dialog>
+<dialog id="ask" aria-labelledby="askTitle">
+  <form method="dialog"><h2 id="askTitle"></h2><p id="askText"></p>
+    <div class="row"><button class="soft" value="no">Cancel</button><button class="solid" id="askYes" value="yes"></button></div></form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
