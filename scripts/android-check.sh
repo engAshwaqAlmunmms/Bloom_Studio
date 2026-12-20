@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Install the app on a running emulator, arrange a bouquet by touch, and save its photograph.
 set -euo pipefail
+adb() { timeout 60 "$(type -P adb)" "$@" < /dev/null; }
 app=com.engashwaqalmunmms.bloomstudio
-read -r w h < <(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | tr 'x' ' ')
+size=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1)
+w=${size%x*} h=${size#*x}
 tap() { adb shell input tap $((w * $1 / 100)) $((h * $2 / 100)); sleep "${3:-2}"; }
 shot() { adb exec-out screencap -p > "android-$1.png"; }
 trap 'adb logcat -d -t 3000 | grep -iE "bloom|chromium|AndroidRuntime|FATAL" | tail -150 > android-log.txt || true' EXIT

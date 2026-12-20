@@ -27,12 +27,14 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Play on an Android emulator
+        timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 34
           arch: x86_64
           target: google_apis
           profile: pixel_6
+          emulator-options: -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect
           script: bash scripts/android-check.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -44,5 +46,5 @@ jobs:
         if: always()
         run: |
           git config user.name ci; git config user.email ci@users.noreply.github.com
-          mkdir -p ci; cp android-*.png android-log.txt ci/ || true
+          mkdir -p ci; cp android-*.png android-*.txt ci/ || true
           git add -f ci; git commit -m "ci android"; git pull --rebase origin native-apps; git push origin HEAD:native-apps
