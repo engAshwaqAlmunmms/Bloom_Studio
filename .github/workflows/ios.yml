@@ -2,11 +2,11 @@ name: iOS app
 
 on:
   push:
-    branches: [main]
+    branches: [main, native-apps]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -31,3 +31,7 @@ jobs:
         with:
           name: simulator-screenshot
           path: simulator.png
+      - name: Keep screenshot (temporary)
+        run: |
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          mkdir -p ci; cp simulator.png ci/; git add -f ci; git commit -m "ci ios"; git pull --rebase origin native-apps; git push origin HEAD:native-apps

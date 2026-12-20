@@ -1,11 +1,12 @@
 // Quiet plucked notes from a pentatonic scale, synthesised on the fly.
 import { prefs } from './store.js';
+import { phone } from './phone.js';
 let ctx, on = prefs.get().sound, step = 0;
 const SCALE = [392, 440, 523.25, 587.33, 659.25, 783.99];
 export const soundOn = () => on;
 export function toggleSound() { on = !on; prefs.set({ ...prefs.get(), sound: on }); if (on) note(); return on; }
 export function note(kind = 'place') {
-  window.webkit?.messageHandlers?.bloom?.postMessage({ type: 'tap', kind }).catch(() => {});
+  phone?.tap(kind);
   if (!on) return;
   try {
     ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume();

@@ -7,6 +7,7 @@ import { WRAPS, SILHOUETTES, RIBBONS, SATINS, CHARMS, SCENES, STANDS, CARDS, bla
 import { HOUSE } from './house.js';
 import { createStage, findSpot, isNight } from './stage.js';
 import { draft, gallery } from './store.js';
+import { phone } from './phone.js';
 import { note, soundOn, toggleSound } from './sound.js';
 
 const $ = (id) => document.getElementById(id);
@@ -183,13 +184,12 @@ $('save').onclick = () => {
   if (!viewing) { saved = JSON.stringify(state); past = []; draft.set(null); state = blank(); saved = JSON.stringify(state); buttons(); }
   show('gallery'); toast(ok ? 'Saved to your gallery' : 'Kept for this visit only: this browser’s storage is full or off');
 };
-const phone = window.webkit?.messageHandlers?.bloom;       // present inside the iPhone app
 let downloads = null; if (window.claude?.use) window.claude.use('downloads').then((d) => { downloads = d; }, () => {});
 $('export').onclick = async () => {
   const name = (($('title').value.trim() || 'Bloom Studio bouquet').replace(/[^\p{L}\p{N} _-]/gu, '') || 'bouquet') + '.png';
   const url = photo.c.toDataURL('image/png'), bin = atob(url.split(',')[1]), blob = new Blob([Uint8Array.from(bin, (c) => c.charCodeAt(0))], { type: 'image/png' });
   try {
-    if (phone) { const ok = await phone.postMessage({ type: 'photo', image: url.split(',')[1] }); return toast(ok ? 'Saved to Photos' : 'Allow Photos access in Settings to save images'); }
+    if (phone) { const ok = await phone.save(url.split(',')[1]); return toast(ok ? 'Saved to Photos' : 'Allow Photos access in Settings to save images'); }
     if (downloads) { await downloads.save({ filename: name, data: blob }); return toast('Image saved'); }
     const file = new File([blob], name, { type: 'image/png' });
     if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) return await navigator.share({ files: [file] });
@@ -220,9 +220,15 @@ $('galleryBack').onclick = () => show('home');
 // ---- start -----------------------------------------------------------------
 for (const t of ['gesturestart', 'dblclick']) document.addEventListener(t, (e) => e.preventDefault());
 $('stage').addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+/** Android's back gesture steps back through the screens; false means leave the app. */
+window.bloomBack = () => {
+  const open = document.querySelector('dialog[open]'), way = { studio: 'back', photo: 'photoBack', gallery: 'galleryBack' }[screen];
+  if (open) open.close(); else if (way) $(way).click(); else return false;
+  return true;
+};
 const hot = window.claude?.hot;
 function start(d) { if (d?.state?.items) { load(d.state); if (d.screen === 'studio') return show('studio'); } show('home'); }
 hot?.snapshot?.(() => ({ state, screen }));
 document.fonts?.load('20px "La Belle Aurore"'); document.fonts?.load('20px "Aref Ruqaa"', 'ش'); document.fonts?.ready.then(() => { pics.forEach((_, k) => k[0] === 'k' && pics.delete(k)); stage.draw(); });
 hot?.ready ? hot.ready(start) : start(hot?.data);
-if ('serviceWorker' in navigator && !window.claude && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && !window.claude && !phone && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

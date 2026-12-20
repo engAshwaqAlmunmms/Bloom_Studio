@@ -23,3 +23,9 @@ xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
+
+# Android
+.gradle/
+local.properties
+*.apk
+*.aab
