@@ -1,0 +1,8 @@
+12-20 15:54:28.391   522   574 I AppsFilter: interaction: PackageSetting{917aaea com.engashwaqalmunmms.bloomstudio/10192} -> PackageSetting{b881734 com.google.android.contacts/10155} BLOCKED
+12-20 15:54:31.645  3427  3499 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-20 15:54:31.655  3247  3471 D mms.bloomstudio: PlayerBase::PlayerBase()
+12-20 15:54:40.088   522   574 I AppsFilter: interaction: PackageSetting{917aaea com.engashwaqalmunmms.bloomstudio/10192} -> PackageSetting{6f35973 com.google.android.contacts/10155} BLOCKED
+12-20 15:54:53.250   522   574 I AppsFilter: interaction: PackageSetting{917aaea com.engashwaqalmunmms.bloomstudio/10192} -> PackageSetting{29e7203 com.google.android.contacts/10155} BLOCKED
+12-20 15:55:03.282   522   574 I AppsFilter: interaction: PackageSetting{917aaea com.engashwaqalmunmms.bloomstudio/10192} -> PackageSetting{84e94a1 com.google.android.contacts/10155} BLOCKED
+12-20 15:55:13.047  1659  1685 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Bloom Studio/.pending-1798386913-Bloom Studio 1797782113021.png. Uid: 10192
+12-20 15:55:13.060  1659  1685 D MediaProvider: Moving /storage/emulated/0/Pictures/Bloom Studio/.pending-1798386913-Bloom Studio 1797782113021.png to /storage/emulated/0/Pictures/Bloom Studio/Bloom Studio 1797782113021.png
