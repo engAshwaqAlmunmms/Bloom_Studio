@@ -2,13 +2,13 @@
 
 # Bloom Studio
 
-A relaxing flower arranging game for iPhone. Choose your stems, compose a bouquet with your fingers, wrap it, tie it, tuck in a card, and photograph the result like a product shot from a boutique florist.
+A relaxing flower arranging game for iPhone and Android. Choose your stems, compose a bouquet with your fingers, wrap it, tie it, tuck in a card, and photograph the result like a product shot from a boutique florist.
 
 There are no timers, scores or levels. You arrange until it looks right.
 
 ## Screenshots
 
-Every image below was captured from the running game by [`scripts/capture.py`](scripts/capture.py).
+Every image below was captured from the running game by [`scripts/capture.py`](scripts/capture.py), except the last pair, which come from the iPhone and Android apps on their simulators.
 
 | Main screen | Flower selection | Arranging |
 | :---: | :---: | :---: |
@@ -25,6 +25,10 @@ Every image below was captured from the running game by [`scripts/capture.py`](s
 | Final bouquet |
 | :---: |
 | <img src="Screenshots/07-final-bouquet.jpg" width="320" alt="The finished bouquet photographed on a plinth against a rose clay wall"> |
+
+| In the iPhone app | In the Android app |
+| :---: | :---: |
+| <img src="Screenshots/11-iphone-app.jpg" width="250" alt="The main screen in the iPhone app on an iOS simulator"> | <img src="Screenshots/12-android-app.jpg" width="250" alt="The arranging screen in the Android app on an emulator"> |
 
 ## How it plays
 
@@ -58,7 +62,7 @@ Every image below was captured from the running game by [`scripts/capture.py`](s
 
 ## Technology
 
-The game is drawn and played in web technology. The iPhone app is a small Swift shell that bundles it, so it runs full screen and offline, saves images to Photos and adds haptic taps. The same files also run in Safari. The app is not on the App Store.
+One game, three homes. The game itself is written in JavaScript. The iPhone app (Swift) and the Android app (Kotlin) are small native shells that bundle it, so it runs full screen and offline, saves images to the photo library and adds haptic taps. The same files also run in a browser. The apps are not on the App Store or Google Play.
 
 - **Swift, SwiftUI and WebKit** for the iPhone app (iOS 16.4 or later), with a custom URL scheme that serves the bundled game
 
@@ -67,7 +71,8 @@ The game is drawn and played in web technology. The iPhone app is a small Swift 
 - **Pointer Events** for dragging, pinching and twisting
 - **Web Audio** for sound
 - **Local storage** for the gallery and draft, which stay on the device
-- **GitHub Actions** to build the iPhone app and launch it in the simulator
+- **Kotlin, AndroidX and WebView** for the Android app (Android 10 or later), with bundled files served by `WebViewAssetLoader`
+- **GitHub Actions** to build both apps and run them on an iPhone simulator and an Android emulator
 - **Web app manifest and service worker** for Home Screen installation and offline play
 - **Playwright** (development only) to play the game from start to finish and capture the images above
 
@@ -78,6 +83,17 @@ You need a Mac with Xcode 15 or later.
 1. Clone this repository and open `ios/BloomStudio.xcodeproj`.
 2. Choose an iPhone simulator and press **Run**.
 3. To use your own iPhone, select the BloomStudio target, open **Signing & Capabilities**, choose your Apple ID as the team, connect the phone and press **Run**.
+
+## Run the Android app
+
+Open the `android` folder in Android Studio and press **Run**, or build it from a terminal with JDK 17 and the Android SDK:
+
+```bash
+cd android
+./gradlew installDebug
+```
+
+Each run of the [Android app workflow](https://github.com/engAshwaqAlmunmms/Bloom_Studio/actions/workflows/android.yml) also keeps an installable `app-debug.apk` under **Artifacts**.
 
 ## Run it in a browser
 
@@ -116,7 +132,9 @@ Bloom_Studio/
 ├── ios/                    iPhone app (Xcode project)
 │   ├── BloomStudio/        Swift sources, icon and colours
 │   └── BloomStudio.xcodeproj
-├── .github/workflows/      Builds and launches the app in the simulator
+├── android/                Android app (Gradle project)
+│   └── app/src/main/       Kotlin sources, icon and colours
+├── .github/workflows/      Builds and runs both apps
 ├── index.html              Screens and dialogs
 ├── manifest.webmanifest    Home Screen installation
 ├── sw.js                   Offline cache
@@ -130,6 +148,7 @@ Bloom_Studio/
 │   ├── garden.js           More flowers, greenery and decorative extras
 │   ├── vessels.js          Hat box, basket and vases
 │   ├── shapes.js           One-tap bouquet shapes
+│   ├── phone.js            Bridge to the iPhone and Android apps
 │   ├── lean.js             How stems tilt
 │   ├── paint.js            Petal brush, colour and lighting helpers
 │   ├── house.js            The studio's own arrangements
@@ -141,7 +160,8 @@ Bloom_Studio/
 │   └── icons/
 ├── Screenshots/            Captured from the running game
 └── scripts/
-    └── capture.py          Playthrough test and image capture
+    ├── capture.py          Playthrough test and image capture
+    └── android-check.sh    Touch test for the Android app
 ```
 
 ## Credits
